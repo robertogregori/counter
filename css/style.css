@@ -1,0 +1,170 @@
+/*
+ * style.css
+ * Aspetto grafico del counter.
+ */
+
+/* ---------- Colori e misure riutilizzabili ---------- */
+:root {
+  --color-bg: #eef1f6;
+  --color-card: #ffffff;
+  --color-text: #1f2933;
+  --color-muted: #6b7280;
+  --color-border: #d6dbe3;
+  --color-plus: #16865c;
+  --color-plus-hover: #116b49;
+  --color-minus: #d1435b;
+  --color-minus-hover: #ad3348;
+  --color-focus: #3b5bdb;
+  --radius: 24px;
+  --shadow: 0 12px 32px rgba(31, 41, 51, 0.10);
+}
+
+/* ---------- Impostazioni di base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+#app {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- Riquadro del counter ---------- */
+.counter {
+  width: 100%;
+  max-width: 360px;
+  padding: 40px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.counter__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Il numero */
+.counter__value {
+  font-size: 5.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums; /* tutte le cifre larghe uguali */
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.counter__value.is-positive {
+  color: var(--color-plus);
+}
+
+.counter__value.is-negative {
+  color: var(--color-minus);
+}
+
+/* ---------- Pulsanti ---------- */
+.counter__controls {
+  display: flex;
+  gap: 24px;
+}
+
+.btn {
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.94);
+}
+
+/* Contorno visibile quando si naviga con la tastiera (tasto Tab) */
+.btn:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.btn--plus,
+.btn--minus {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.btn--plus {
+  background: var(--color-plus);
+}
+
+.btn--plus:hover {
+  background: var(--color-plus-hover);
+}
+
+.btn--minus {
+  background: var(--color-minus);
+}
+
+.btn--minus:hover {
+  background: var(--color-minus-hover);
+}
+
+.btn--reset {
+  padding: 8px 22px;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.btn--reset:hover:not(:disabled) {
+  color: var(--color-text);
+  border-color: var(--color-muted);
+}
+
+.btn--reset:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Suggerimento tastiera ---------- */
+.counter__hint {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+/* ---------- Schermi piccoli (smartphone) ---------- */
+@media (max-width: 400px) {
+  .counter {
+    padding: 32px 20px 24px;
+  }
+
+  .counter__value {
+    font-size: 4.5rem;
+  }
+}

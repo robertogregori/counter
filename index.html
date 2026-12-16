@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Counter: applicazione in JavaScript puro per aumentare e diminuire un contatore">
+  <title>Counter | JavaScript</title>
+
+  <!-- Icona della scheda del browser -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Foglio di stile (aspetto grafico) -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!--
+    File JavaScript, caricati in questo ordine:
+    1. counter.js -> la logica (il valore e come cambia)
+    2. ui.js      -> l'interfaccia (creazione e aggiornamento degli elementi)
+    3. main.js    -> il punto di partenza che collega logica e interfaccia
+    "defer" significa: esegui gli script solo dopo aver letto tutta la pagina HTML.
+  -->
+  <script src="js/counter.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Contenitore vuoto: tutta l'interfaccia del counter viene creata da JavaScript -->
+  <main id="app"></main>
+
+  <!-- Messaggio mostrato solo se JavaScript è disattivato nel browser -->
+  <noscript>Per usare il counter è necessario attivare JavaScript nel browser.</noscript>
+</body>
+</html>
